@@ -1,0 +1,515 @@
+/* =====================
+   PAGE
+===================== */
+
+#root {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(144, 48, 180, 0.18),
+      transparent 45%
+    ),
+    #10091f;
+}
+
+section {
+  padding: 72px 8%;
+  scroll-margin-top: 90px;
+}
+
+section h1 {
+  margin-bottom: 20px;
+  color: #ffd166;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.1;
+}
+
+section h2 {
+  margin-bottom: 24px;
+  color: #ffd166;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.25;
+}
+
+section p {
+  max-width: 760px;
+  margin: 0 auto 20px;
+  color: #ded5ec;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 8%;
+  background: rgba(16, 9, 31, 0.94);
+  border-bottom: 1px solid rgba(255, 209, 102, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.navbar h2 {
+  margin: 0;
+  color: #ffd166;
+  font-size: 1.7rem;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: #eee5f7;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: #ffd166;
+}
+
+/* =====================
+   HOME
+===================== */
+
+#home,
+.home {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 153, 51, 0.12),
+      transparent 65%
+    );
+}
+
+#home h2,
+.home h2 {
+  margin-bottom: 18px;
+  color: #fff4d6;
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+}
+
+#home p,
+.home p {
+  max-width: 650px;
+}
+
+/* =====================
+   BUTTONS
+===================== */
+
+#home a,
+.home a,
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd166, #ff9138);
+  color: #28113c;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(255, 153, 51, 0.2);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#home a:hover,
+.home a:hover,
+button:hover,
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(255, 153, 51, 0.3);
+}
+
+/* =====================
+   COUNTDOWN
+   Matches your Countdown.jsx
+===================== */
+
+section.countdown {
+  width: 100%;
+  padding: 56px 20px;
+  text-align: center;
+}
+
+section.countdown > h2 {
+  margin: 0 0 30px;
+  color: #ffd166;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  text-align: center;
+}
+
+section.countdown > .timer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 130px));
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 574px;
+  margin: 0 auto;
+}
+
+section.countdown > .timer > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 140px;
+  padding: 24px 12px;
+  background: linear-gradient(145deg, #2a173e, #1b102c);
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+section.countdown > .timer > div > h1 {
+  margin: 0 0 12px;
+  color: #ffd166;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+section.countdown > .timer > div > p {
+  margin: 0;
+  color: #ded5ec;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* =====================
+   ABOUT
+===================== */
+
+#about,
+.about {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.025);
+  border-block: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#about h3,
+.about h3 {
+  margin-top: 24px;
+  color: #ffd166;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1.5;
+}
+
+/* =====================
+   CELEBRATIONS
+===================== */
+
+#celebration,
+.celebration {
+  text-align: center;
+}
+
+.celebration-cards,
+.celebration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 36px auto 0;
+}
+
+.celebration-card {
+  padding: 32px 24px;
+  background: linear-gradient(145deg, #28163b, #1b102c);
+  border: 1px solid rgba(255, 209, 102, 0.16);
+  border-radius: 20px;
+  transition: transform 0.2s ease;
+
+
+
+
+
+
+
+
+
+  /* Wishes section alignment */
+#wishes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 64px 20px;
+  text-align: center;
+}
+
+#wishes > h1 {
+  max-width: 850px;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+}
+
+#wishes > p {
+  max-width: 600px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+#wishes > input {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 4px 0 0;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 12px;
+  background: #211332;
+  color: #ffffff;
+  font: inherit;
+  text-align: left;
+}
+
+#wishes > button {
+  width: 100%;
+  max-width: 420px;
+  min-height: 50px;
+  margin: 0;
+  padding: 14px 20px;
+  border-radius: 12px;
+}
+
+#wishes > .wish-message {
+  width: 100%;
+  max-width: 650px;
+  margin: 12px 0 0;
+  padding: 24px;
+  border: 1px solid rgba(255, 209, 102, 0.25);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #2a173e, #1b102c);
+  color: #ffd166;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #wishes {
+    padding: 48px 20px;
+    gap: 18px;
+  }
+
+  #wishes > .wish-message {
+    padding: 20px 16px;
+  }
+}
+
+
+
+
+
+
+
+/* Footer alignment */
+#root > footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 36px 20px;
+  background: #0c0617;
+  border-top: 1px solid rgba(255, 209, 102, 0.15);
+  text-align: center;
+}
+
+#root > footer > h2 {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #ffd166;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  line-height: 1.5;
+  text-align: center;
+}
+
+#root > footer > p {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #b6a6c8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+}
+}
+
+
+
+
+
+
+
+/* Wishes layout */
+#wishes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 70px 20px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(160, 70, 210, 0.14),
+      transparent 70%
+    ),
+    #150c24;
+}
+
+#wishes > h1 {
+  max-width: 850px;
+  margin: 0;
+  color: #ffd166;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+}
+
+#wishes > p {
+  max-width: 600px;
+  margin: 0 0 8px;
+  color: #ded5ec;
+  line-height: 1.7;
+}
+
+/* Enter your name */
+#wishes > input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  min-height: 56px;
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  border-radius: 14px;
+  background: #241333;
+  color: #fff4d6;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: left;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#wishes > input::placeholder {
+  color: #b9a5c9;
+}
+
+#wishes > input:focus {
+  border-color: #ffd166;
+  outline: 2px solid rgba(255, 209, 102, 0.6);
+  outline-offset: 3px;
+  box-shadow: 0 0 22px rgba(255, 185, 70, 0.18);
+}
+
+/* Generate Wishes button */
+#wishes > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  min-height: 56px;
+  margin: 0;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffe08a, #ff963d);
+  color: #2b123b;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(255, 153, 51, 0.22);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#wishes > button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255, 153, 51, 0.32);
+}
+
+#wishes > button:active {
+  transform: translateY(0);
+}
+
+/* Generated wish */
+#wishes > .wish-message {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 650px;
+  margin: 12px 0 0;
+  padding: 24px;
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #2a173e, #1b102c);
+  color: #ffd166;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  line-height: 1.7;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #wishes {
+    padding: 48px 20px;
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wishes > input,
+  #wishes > button {
+    transition: none;
+  }
+
+  #wishes > button:hover {
+    transform: none;
+  }
+}

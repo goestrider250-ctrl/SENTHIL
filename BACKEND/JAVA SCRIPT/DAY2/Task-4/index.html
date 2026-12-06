@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Closure</title>
+</head>
+<body>
+
+    <h1>JavaScript - Closure</h1>
+
+    <script>
+
+        const datas = () => {
+
+            let a = 10;
+
+            const adding = () => {
+                a++;
+                console.log(a);
+            };
+
+            return adding;
+        };
+
+        const counter = datas();
+
+        counter(); 
+        counter(); 
+        counter(); 
+
+        const anotherCounter = datas();
+
+        anotherCounter();
+
+        console.log("Function:", datas());
+
+    </script>
+
+</body>
+</html>

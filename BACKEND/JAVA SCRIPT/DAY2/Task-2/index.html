@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scope and Variable Shadowing</title>
+</head>
+<body>
+
+    <h1>Scope and Variable Shadowing</h1>
+
+    <script>
+
+        let a = 30;
+
+        const add = () => {
+
+            let a = 10;
+
+            if (true) {var data = 20; }
+
+            console.log("Inner a:", a);
+            console.log("Data:", data);
+        };
+
+        add();
+
+        console.log("Outer a:", a);
+
+    </script>
+
+</body>
+</html>

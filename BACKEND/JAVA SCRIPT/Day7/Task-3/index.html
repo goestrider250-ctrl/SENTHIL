@@ -1,0 +1,16 @@
+<script>
+
+    const objarr = [
+    { name: "react", price: 7000 },
+    { name: "JS", price: 5000 },
+    { name: "Node", price: 36000 },
+    { name: "HTML", price: 25000 },
+    { name: "CSS", price: 7000 }
+];
+
+const result = objarr.find((course) => {
+    return course.price > 30000;
+});
+
+console.log(result);
+</script>

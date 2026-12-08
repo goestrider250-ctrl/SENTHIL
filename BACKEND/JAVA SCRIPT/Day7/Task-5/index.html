@@ -1,0 +1,21 @@
+<script>
+
+const objarr = [
+    { name: "react", price: 7000 },
+    { name: "JS", price: 5000 },
+    { name: "Node", price: 36000 },
+    { name: "HTML", price: 25000 },
+    { name: "CSS", price: 7000 }
+];
+
+
+const total = objarr.reduce((sum, course) => {
+    return sum + course.price;}, 0);
+
+
+const average = total / objarr.length;
+
+console.log("Total Price:", total);
+console.log("Average Price:", average);
+
+</script>

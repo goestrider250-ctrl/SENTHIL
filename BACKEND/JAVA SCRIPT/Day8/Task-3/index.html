@@ -1,0 +1,33 @@
+<script>
+
+    const checkNumber = (num) => {
+
+    return new Promise((resolve, reject) => {
+
+        if (num % 2 === 0) {
+            resolve("Even Number");
+        } else {
+            reject("Odd Number");
+        }
+
+    });
+};
+
+
+checkNumber(9)
+    .then((result) => {
+        console.log(result);
+    })
+    .catch((error) => {
+        console.log(error);
+    });
+
+
+checkNumber(6)
+    .then((result) => {
+        console.log(result);
+    })
+    .catch((error) => {
+        console.log(error);
+    });
+</script>

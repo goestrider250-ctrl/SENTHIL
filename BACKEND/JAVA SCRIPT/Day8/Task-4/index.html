@@ -1,0 +1,28 @@
+<script>
+
+    const getData = () => {
+
+    return new Promise((resolve) => {
+
+        setTimeout(() => {
+            resolve("Data Received Successfully");
+        }, 3000);
+
+    });
+
+};
+
+const displayData = async () => {
+
+    console.log("Loading");
+
+    const result = await getData();
+
+    console.log(result);
+
+    console.log("Process Completed");
+
+};
+
+displayData();
+</script>

@@ -8,6 +8,12 @@ import CrimeAnalysis from "./components/CrimeAnalysis";
 import CrimeMap from "./components/CrimeMap";
 import OfficerManagement from "./components/OfficerManagement";
 import DailyReport from "./components/DailyReport";
+import cybercrimeImg from "./assets/cybercrime-card.jpg";
+import womenSafetyImg from "./assets/women-safety-card.jpg";
+import trafficImg from "./assets/traffic-card.jpg";
+import crimeImg from "./assets/crime-card.jpg";
+import dashboardBg from "./assets/daily-report-card.jpg";
+import commandBanner from "./assets/officer-card.jpg";
 
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
@@ -26,11 +32,35 @@ const districts = [
   "Viluppuram", "Virudhunagar"
 ];
 
-const API = "http://127.0.0.1:5000";
+const districtAliases = {
+  Chennai: ["chennai", "t. nagar", "t nagar", "adyar", "anna nagar", "velachery", "tambaram", "mylapore", "guindy"],
+  Coimbatore: ["coimbatore", "gandhipuram", "rs puram", "peelamedu"],
+  Kancheepuram: ["kancheepuram", "kanchipuram"],
+  Kanniyakumari: ["kanniyakumari", "kanyakumari", "nagercoil"],
+  Krishnagiri: ["krishnagiri", "hosur"],
+  Nilgiris: ["nilgiris", "ooty", "udhagamandalam"],
+  Thoothukudi: ["thoothukudi", "tuticorin"],
+  Tiruchirappalli: ["tiruchirappalli", "trichy"],
+  Tirupathur: ["tirupathur", "tirupattur"],
+  Tiruppur: ["tiruppur", "tirupur"],
+  Viluppuram: ["viluppuram", "villupuram"],
+  Sivaganga: ["sivaganga", "sivagangai"],
+};
+
+const matchesDistrict = (text, district) => {
+  const value = String(text || "").toLowerCase();
+  if (!value) return false;
+  const aliases = districtAliases[district] || [district.toLowerCase()];
+  return aliases.some((term) => value.includes(term));
+};
+
+import { API } from "./config/api";
 
 const App = () => {
 
   const [active, setActive] = useState("Dashboard");
+  const [selectedDistrict, setSelectedDistrict] = useState(null);
+  const districtPanelRef = useRef(null);
 
   const [dashboard, setDashboard] = useState({
     cybercrime: 0,
@@ -45,6 +75,7 @@ const App = () => {
 
   const [alerts, setAlerts] = useState([]);
   const [womenAlerts, setWomenAlerts] = useState([]);
+  const [trafficReports, setTrafficReports] = useState([]);
   const [locations, setLocations] = useState([]);
   const [predictions, setPredictions] = useState([]);
   const [dailyReport, setDailyReport] = useState(null);
@@ -194,7 +225,8 @@ const App = () => {
         alertResponse,
         predictionResponse,
         dailyResponse,
-        womenResponse
+        womenResponse,
+        trafficResponse
       ] = await Promise.all([
 
         fetch(`${API}/api/dashboard`),
@@ -202,7 +234,8 @@ const App = () => {
         fetch(`${API}/api/crime-alerts`),
         fetch(`${API}/api/crime-prediction`),
         fetch(`${API}/api/daily-report`),
-        fetch(`${API}/api/women-safety`)
+        fetch(`${API}/api/women-safety`),
+        fetch(`${API}/api/traffic`)
 
       ]);
 
@@ -212,6 +245,7 @@ const App = () => {
       const predictionData = await predictionResponse.json();
       const dailyData = await dailyResponse.json();
       const womenData = await womenResponse.json();
+      const trafficData = trafficResponse.ok ? await trafficResponse.json() : [];
 
       if (!dashboardResponse.ok || data.error) {
         throw new Error(data.error || "Dashboard fetch failed");
@@ -307,6 +341,7 @@ Location: ${latestSOS.location}`,
       }
 
       setWomenAlerts(Array.isArray(womenData) ? womenData : []);
+      setTrafficReports(Array.isArray(trafficData) ? trafficData : []);
       setDailyReport(dailyData);
 
       const stats = {
@@ -485,21 +520,39 @@ Location: ${latestSOS.location}`,
 
         return (
 
-          <div className="p-5 md:p-8 space-y-7">
+          <div
+            className="relative min-h-screen bg-slate-950 bg-cover bg-center bg-fixed"
+            style={{ backgroundImage: `url(${dashboardBg})` }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-slate-950/82 to-blue-950/72 pointer-events-none" />
 
-            <div className="flex flex-wrap justify-between items-center gap-4">
+            <div className="relative z-10 p-5 md:p-8 space-y-7">
 
-              <div>
-                <p className="text-blue-400 text-xs font-bold tracking-[3px]">TAMIL NADU POLICE</p>
-                <h1 className="text-3xl font-bold text-white mt-2">State Command Centre</h1>
-                <p className="text-slate-400 mt-2">Statewide Crime Monitoring & Intelligence Dashboard</p>
+            {/* HERO BANNER */}
+            <div className="relative overflow-hidden rounded-2xl border border-blue-500/35 shadow-2xl shadow-blue-950/40">
+              <img
+                src={commandBanner}
+                alt="Tamil Nadu Police State Command Centre"
+                className="absolute inset-0 h-full w-full object-cover object-center opacity-50"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-blue-950/40" />
+
+              <div className="relative p-6 md:p-10 flex flex-wrap justify-between items-center gap-4">
+
+                <div>
+                  <span className="inline-block px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-xs font-bold tracking-[2px]">
+                    TAMIL NADU POLICE • COMMAND CENTRE
+                  </span>
+                  <h1 className="text-3xl md:text-4xl font-bold text-white mt-3">State Command Centre</h1>
+                  <p className="text-slate-300 mt-2 text-sm md:text-base">Statewide Crime Monitoring &amp; Intelligence Dashboard</p>
+                </div>
+
+                <div className="bg-slate-950/75 backdrop-blur-md border border-emerald-500/35 rounded-xl px-5 py-3">
+                  <p className="text-xs text-slate-400">SYSTEM STATUS</p>
+                  <p className="text-green-400 font-semibold mt-1">● MONITORING ACTIVE</p>
+                </div>
+
               </div>
-
-              <div className="bg-slate-800 border border-slate-700 rounded-xl px-5 py-3">
-                <p className="text-xs text-slate-400">SYSTEM STATUS</p>
-                <p className="text-green-400 font-semibold mt-1">● MONITORING ACTIVE</p>
-              </div>
-
             </div>
 
             {loading && <p className="text-blue-400">Loading dashboard...</p>}
@@ -511,19 +564,66 @@ Location: ${latestSOS.location}`,
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
 
               {[
-                { title: "Cybercrime Reports", value: dashboard.cybercrime, icon: "⌘" },
-                { title: "Women Safety Alerts", value: dashboard.women_safety, icon: "♙" },
-                { title: "Traffic Reports", value: dashboard.traffic, icon: "▣" },
-                { title: "Crime Reports", value: dashboard.crime, icon: "⚠" }
+                {
+                  title: "Cybercrime Reports",
+                  subtitle: "Online threat monitoring",
+                  value: dashboard.cybercrime,
+                  icon: "⌘",
+                  image: cybercrimeImg,
+                  page: "Cybercrime",
+                  accent: "border-cyan-500/40 hover:border-cyan-400"
+                },
+                {
+                  title: "Women Safety Alerts",
+                  subtitle: "Singapen Thittam",
+                  value: dashboard.women_safety,
+                  icon: "♙",
+                  image: womenSafetyImg,
+                  page: "Women Safety",
+                  accent: "border-pink-500/40 hover:border-pink-400"
+                },
+                {
+                  title: "Traffic Reports",
+                  subtitle: "Smart road monitoring",
+                  value: dashboard.traffic,
+                  icon: "▣",
+                  image: trafficImg,
+                  page: "Traffic Management",
+                  accent: "border-amber-500/40 hover:border-amber-400"
+                },
+                {
+                  title: "Crime Reports",
+                  subtitle: "Incident intelligence",
+                  value: dashboard.crime,
+                  icon: "⚠",
+                  image: crimeImg,
+                  page: "Crime Analysis",
+                  accent: "border-red-500/40 hover:border-red-400"
+                }
               ].map(item => (
 
-                <div key={item.title} className="bg-slate-900 border border-slate-700 rounded-xl p-6">
-                  <div className="flex justify-between items-center">
-                    <p className="text-slate-400 text-sm">{item.title}</p>
-                    <span className="text-2xl text-blue-400">{item.icon}</span>
+                <div
+                  key={item.title}
+                  onClick={() => setActive(item.page)}
+                  className={`group cursor-pointer overflow-hidden bg-slate-900 border ${item.accent} rounded-xl transition duration-300`}
+                >
+                  <div className="relative h-32 w-full overflow-hidden bg-slate-950">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent" />
+                    <span className="absolute top-3 right-3 bg-slate-950/75 border border-slate-700 rounded-lg px-2 py-1 text-lg text-blue-400 backdrop-blur-sm">
+                      {item.icon}
+                    </span>
                   </div>
-                  <h2 className="text-4xl font-bold text-white mt-5">{item.value}</h2>
-                  <p className="text-slate-500 text-xs mt-3">Total registered reports</p>
+                  <div className="p-5 pt-3">
+                    <p className="text-slate-200 font-semibold text-sm">{item.title}</p>
+                    <p className="text-blue-400 text-xs mt-1">{item.subtitle}</p>
+                    <h2 className="text-4xl font-bold text-white mt-3">{item.value}</h2>
+                    <p className="text-slate-500 text-xs mt-2">Total registered reports</p>
+                  </div>
                 </div>
 
               ))}
@@ -532,29 +632,266 @@ Location: ${latestSOS.location}`,
 
             {/* DISTRICTS */}
 
-            <div className="bg-slate-900 border border-slate-700 rounded-xl p-6">
+            <div className="bg-slate-900/90 backdrop-blur-md border border-slate-700 rounded-xl p-6">
 
               <div className="flex justify-between items-center flex-wrap gap-3">
                 <div>
                   <h2 className="text-xl font-bold text-white">Tamil Nadu District Monitoring</h2>
-                  <p className="text-slate-400 text-sm mt-1">Statewide district coverage</p>
+                  <p className="text-slate-400 text-sm mt-1">Click any district to view its crime, SOS &amp; traffic reports</p>
                 </div>
-                <span className="bg-blue-950 text-blue-400 px-4 py-2 rounded-lg text-sm">38 Districts</span>
+                <span className="bg-blue-950 border border-blue-500/30 text-blue-300 px-4 py-2 rounded-lg text-sm font-medium">38 Districts</span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 mt-6">
 
-                {districts.map(district => (
-                  <div key={district} className="bg-slate-800 border border-slate-700 rounded-lg p-3">
-                    <p className="text-slate-200 text-sm font-medium">{district}</p>
-                    <p className="text-green-400 text-xs mt-2">● Listed</p>
-                  </div>
-                ))}
+                {districts.map(district => {
+                  const districtCrimes = alerts.filter(item => matchesDistrict(item.location, district));
+                  const districtSOS = womenAlerts.filter(item => matchesDistrict(item.location, district));
+                  const districtTraffic = trafficReports.filter(item => matchesDistrict(item.location, district));
+                  const districtLoc = locations.find(loc => matchesDistrict(loc.area_name, district));
+                  const activeDistrictSOS = districtSOS.filter(item => item.emergency_status === "Active").length;
+                  const totalReports = districtCrimes.length + districtSOS.length + districtTraffic.length;
+                  const riskLevel = districtLoc?.risk_level?.toLowerCase();
+                  const isSelected = selectedDistrict === district;
+
+                  const dotColor =
+                    riskLevel === "critical"
+                      ? "bg-purple-400"
+                      : riskLevel === "high" || activeDistrictSOS > 0
+                      ? "bg-red-400"
+                      : riskLevel === "medium" || totalReports > 0
+                      ? "bg-yellow-400"
+                      : "bg-emerald-400";
+
+                  const statusText =
+                    districtCrimes.length > 0
+                      ? `${districtCrimes.length} Crime${districtCrimes.length > 1 ? "s" : ""}`
+                      : activeDistrictSOS > 0
+                      ? `${activeDistrictSOS} Active SOS`
+                      : totalReports > 0
+                      ? `${totalReports} Report${totalReports > 1 ? "s" : ""}`
+                      : "Clear";
+
+                  const statusTextColor =
+                    riskLevel === "critical"
+                      ? "text-purple-300"
+                      : riskLevel === "high" || activeDistrictSOS > 0
+                      ? "text-red-400"
+                      : totalReports > 0
+                      ? "text-yellow-300"
+                      : "text-emerald-400";
+
+                  return (
+                    <button
+                      type="button"
+                      key={district}
+                      onClick={() => {
+                        const next = isSelected ? null : district;
+                        setSelectedDistrict(next);
+                        if (next) {
+                          setTimeout(() => {
+                            districtPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                          }, 60);
+                        }
+                      }}
+                      className={`text-left rounded-lg p-3 border transition cursor-pointer ${
+                        isSelected
+                          ? "bg-blue-950/80 border-blue-400 ring-2 ring-blue-400/50 shadow-lg shadow-blue-950/60"
+                          : totalReports > 0 || districtLoc
+                          ? "bg-slate-800/90 border-slate-600 hover:border-blue-400 hover:bg-slate-800"
+                          : "bg-slate-800/60 border-slate-700/80 hover:border-blue-500/60 hover:bg-slate-800"
+                      }`}
+                    >
+                      <p className="text-slate-100 text-sm font-semibold truncate">{district}</p>
+                      <div className="flex items-center gap-1.5 mt-2">
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${dotColor}`} />
+                        <span className={`text-xs font-medium truncate ${statusTextColor}`}>{statusText}</span>
+                      </div>
+                    </button>
+                  );
+                })}
 
               </div>
 
-              <p className="text-yellow-400 text-xs mt-5">
-                * District list is for dashboard coverage. District-level live police data is not connected.
+              {/* SELECTED DISTRICT DETAILS PANEL */}
+              {selectedDistrict && (() => {
+                const dCrimes = alerts.filter(item => matchesDistrict(item.location, selectedDistrict));
+                const dSOS = womenAlerts.filter(item => matchesDistrict(item.location, selectedDistrict));
+                const dTraffic = trafficReports.filter(item => matchesDistrict(item.location, selectedDistrict));
+                const dLoc = locations.find(loc => matchesDistrict(loc.area_name, selectedDistrict));
+                const riskLevel = dLoc?.risk_level || "Normal";
+
+                const riskBadgeClass =
+                  riskLevel.toLowerCase() === "critical"
+                    ? "bg-purple-950 border-purple-500/50 text-purple-300"
+                    : riskLevel.toLowerCase() === "high"
+                    ? "bg-red-950 border-red-500/50 text-red-300"
+                    : riskLevel.toLowerCase() === "medium"
+                    ? "bg-yellow-950 border-yellow-500/50 text-yellow-300"
+                    : "bg-emerald-950 border-emerald-500/50 text-emerald-300";
+
+                return (
+                  <div
+                    ref={districtPanelRef}
+                    className="mt-6 bg-slate-950/85 border border-blue-500/40 rounded-2xl p-5 md:p-6 space-y-5 shadow-xl"
+                  >
+                    <div className="flex flex-wrap justify-between items-start gap-4 border-b border-slate-800 pb-4">
+                      <div>
+                        <p className="text-blue-400 text-xs font-bold tracking-[2px] uppercase">District Incident Report</p>
+                        <div className="flex flex-wrap items-center gap-3 mt-1.5">
+                          <h3 className="text-2xl font-bold text-white">{selectedDistrict}</h3>
+                          <span className={`px-3 py-1 rounded-full text-xs font-bold border ${riskBadgeClass}`}>
+                            {riskLevel} Risk
+                          </span>
+                        </div>
+                        {dLoc && (
+                          <p className="text-slate-400 text-xs mt-1.5">
+                            Tracked Area Count ({dLoc.area_name}): <span className="text-white font-semibold">{dLoc.crime_count}</span>
+                          </p>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDistrict(null)}
+                        className="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 px-3.5 py-2 rounded-lg text-sm font-medium"
+                      >
+                        ✕ Close
+                      </button>
+                    </div>
+
+                    {/* DISTRICT SUMMARY STATS */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div className="bg-slate-900 border border-red-500/30 rounded-xl p-3.5">
+                        <p className="text-xs text-slate-400">Crime Reports</p>
+                        <p className="text-2xl font-bold text-red-400 mt-1">{dCrimes.length}</p>
+                      </div>
+                      <div className="bg-slate-900 border border-pink-500/30 rounded-xl p-3.5">
+                        <p className="text-xs text-slate-400">Women Safety / SOS</p>
+                        <p className="text-2xl font-bold text-pink-400 mt-1">{dSOS.length}</p>
+                      </div>
+                      <div className="bg-slate-900 border border-amber-500/30 rounded-xl p-3.5">
+                        <p className="text-xs text-slate-400">Traffic Reports</p>
+                        <p className="text-2xl font-bold text-amber-400 mt-1">{dTraffic.length}</p>
+                      </div>
+                      <div className="bg-slate-900 border border-blue-500/30 rounded-xl p-3.5">
+                        <p className="text-xs text-slate-400">Hotspot Count</p>
+                        <p className="text-2xl font-bold text-blue-400 mt-1">{dLoc?.crime_count ?? dCrimes.length}</p>
+                      </div>
+                    </div>
+
+                    {/* CRIME REPORTS */}
+                    <div>
+                      <div className="flex justify-between items-center mb-3 flex-wrap gap-2">
+                        <h4 className="text-white font-bold">Crime Reports in {selectedDistrict}</h4>
+                        <button
+                          type="button"
+                          onClick={() => setActive("Crime Analysis")}
+                          className="text-xs bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg font-medium"
+                        >
+                          + Manage / Add Crime
+                        </button>
+                      </div>
+
+                      {dCrimes.length === 0 ? (
+                        <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-5 text-center">
+                          <p className="text-emerald-400 text-sm font-medium">No crime reports registered for {selectedDistrict}.</p>
+                        </div>
+                      ) : (
+                        <div className="space-y-3">
+                          {dCrimes.map(alert => (
+                            <div
+                              key={alert.id}
+                              className={`border-l-4 ${getAlertColor(alert.crime_type)} border-y border-r border-slate-700 rounded-xl p-4`}
+                            >
+                              <div className="flex flex-wrap justify-between gap-2">
+                                <div>
+                                  <h5 className="text-white font-bold">{alert.crime_type}</h5>
+                                  <p className="text-slate-300 text-sm mt-1">{alert.description}</p>
+                                  <p className="text-blue-400 text-xs mt-2">Location: {alert.location}</p>
+                                </div>
+                                <div className="text-right space-y-1">
+                                  <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 border border-slate-600 text-amber-300">
+                                    {alert.status || "Pending"}
+                                  </span>
+                                  <p className="text-slate-500 text-xs">#{alert.id} • {alert.reported_date}</p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* WOMEN SAFETY ALERTS */}
+                    {dSOS.length > 0 && (
+                      <div>
+                        <h4 className="text-pink-300 font-bold mb-3">Women Safety / SOS Alerts ({dSOS.length})</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {dSOS.map(item => (
+                            <div
+                              key={item.id}
+                              className={`rounded-xl p-4 border ${
+                                item.emergency_status === "Active"
+                                  ? "bg-red-950/35 border-red-500/60"
+                                  : "bg-slate-900/80 border-slate-700"
+                              }`}
+                            >
+                              <div className="flex justify-between items-start gap-2">
+                                <div>
+                                  <p className="text-white font-semibold">{item.name}</p>
+                                  <p className="text-slate-300 text-xs mt-1">📞 {item.phone}</p>
+                                  <p className="text-slate-400 text-xs mt-1">📍 {item.location}</p>
+                                </div>
+                                <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                                  item.emergency_status === "Active"
+                                    ? "bg-red-500/20 text-red-300 border border-red-400/40"
+                                    : "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+                                }`}>
+                                  {item.emergency_status}
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap gap-2 mt-3">
+                                <a href={`tel:${item.phone}`} className="text-xs bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 rounded-lg">Call</a>
+                                <a href={getMapLink(item)} target="_blank" rel="noopener noreferrer" className="text-xs bg-orange-600 hover:bg-orange-500 text-white px-3 py-1 rounded-lg">Map</a>
+                                {item.emergency_status === "Active" && (
+                                  <button type="button" onClick={() => resolveSOS(item)} className="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-lg">Resolve</button>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* TRAFFIC REPORTS */}
+                    {dTraffic.length > 0 && (
+                      <div>
+                        <h4 className="text-amber-300 font-bold mb-3">Traffic Reports ({dTraffic.length})</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {dTraffic.map(item => (
+                            <div key={item.id} className="bg-slate-900/80 border border-amber-500/30 rounded-xl p-4">
+                              <div className="flex justify-between items-start gap-2">
+                                <div>
+                                  <p className="text-white font-semibold">{item.issue_type} — {item.vehicle_number}</p>
+                                  <p className="text-slate-300 text-xs mt-1">{item.description}</p>
+                                  <p className="text-amber-300 text-xs mt-1">📍 {item.location}</p>
+                                </div>
+                                <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-200">
+                                  {item.status}
+                                </span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
+              <p className="text-blue-300/80 text-xs mt-5">
+                * Click any district above to inspect registered crimes, Women Safety SOS alerts, and traffic reports matching that district.
               </p>
 
             </div>
@@ -817,12 +1154,13 @@ Location: ${latestSOS.location}`,
               <CrimeMap />
             </div>
 
-            <div className="text-center text-slate-500 text-xs py-5">
+            <div className="text-center text-slate-400 text-xs py-5">
               POLICE360 | Tamil Nadu State Command Centre
               <br />
               Hackathon Demonstration System
             </div>
 
+            </div>
           </div>
 
         );

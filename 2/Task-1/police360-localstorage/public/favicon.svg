@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cap crown -->
+  <path d="M8 27 C6 17, 18 9, 32 9 C46 9, 58 17, 56 27 L50 37 L14 37 Z"
+        fill="url(#crown)" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Subtle crown top highlight -->
+  <path d="M13 21 C18 14, 25 12, 32 12 C39 12, 46 14, 51 21"
+        fill="none" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Cap band -->
+  <rect x="13" y="34" width="38" height="8" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <rect x="13" y="36.5" width="38" height="3" fill="url(#gold)"/>
+
+  <!-- Visor / peak -->
+  <path d="M12 41 Q32 45 52 41 L55 46 Q32 57 9 46 Z"
+        fill="url(#visor)" stroke="#475569" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Visor shine -->
+  <path d="M17 45 Q32 50 47 45"
+        fill="none" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Center shield badge -->
+  <path d="M32 15 L39 18.5 L38 26.5 C37.6 30, 35 32, 32 33.5 C29 32, 26.4 30, 26 26.5 L25 18.5 Z"
+        fill="url(#gold)" stroke="#fef08a" stroke-width="1"/>
+
+  <!-- Star inside badge -->
+  <polygon points="32,19.5 33.5,22.8 37,23.2 34.4,25.6 35.1,29 32,27.2 28.9,29 29.6,25.6 27,23.2 30.5,22.8"
+           fill="#1e3a8a"/>
+</svg>

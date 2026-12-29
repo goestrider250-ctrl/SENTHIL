@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RS 200 • MERN Full Stack Developer</title>
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="rs200-hub/favicons/rs200.svg">
+  <meta name="theme-color" content="#050609">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rs200-hub/styles.css">
+</head>
+<body>
+  <div class="headlight-sweep" id="headlightSweep"></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- ========================================================
+       STICKY RS 200 DIGITAL INSTRUMENT CLUSTER
+  ========================================================= -->
+  <header class="cluster-bar">
+    <div class="cluster-inner">
+      <div class="cluster-brand" id="brandBtn" title="Click to Ignite & Go Home">
+        <img src="rs200-hub/assets/rs200-logo.svg" alt="RS 200 MERN Full Stack" class="brand-logo-svg">
+        <button type="button" class="global-back-btn" id="globalBackBtn" title="Go Back One Page">← BACK</button>
+      </div>
+
+      <div class="cluster-gauges" id="clusterGauges">
+        <div class="rpm-meter">
+          <div class="rpm-meter-top">
+            <span>TACH</span>
+            <strong id="rpmText">1,400 RPM</strong>
+          </div>
+          <div class="rpm-bars" id="rpmBars"></div>
+        </div>
+        <div class="gauge-chip">
+          <div class="val gear-val" id="gearVal">N</div>
+          <div class="lbl">Gear</div>
+        </div>
+        <div class="gauge-chip">
+          <div class="val spd-val" id="spdVal">0</div>
+          <div class="lbl">km/h</div>
+        </div>
+        <div class="gauge-chip">
+          <div class="val" id="tripVal" style="color:var(--green);">0</div>
+          <div class="lbl">Runs</div>
+        </div>
+        <div class="cluster-indicators">
+          <span class="ind-pill ind-abs">ABS</span>
+          <span class="ind-pill ind-fi" id="syncIndicator">FI OK</span>
+        </div>
+      </div>
+
+      <div class="cluster-actions">
+        <button type="button" class="btn-rev" id="btnRev" title="Hold (or press R) to redline the RS 200 exhaust!">🔥 HOLD REV</button>
+        <button type="button" class="btn-sound on" id="btnSound">🔊 Exhaust ON</button>
+        <input type="range" min="0" max="100" value="96" class="vol-slider" id="volSlider" title="RS 200 BS4 Exhaust Volume">
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- BIG MERN FULL STACK DEVELOPER IDENTITY BANNER -->
+    <div class="mern-banner">
+      <div class="mern-banner-left">
+        <span class="mern-pill">⚡ PORTFOLIO • LIVE GARAGE</span>
+        <h2 class="mern-title">MERN <span>FULL STACK</span> DEVELOPER</h2>
+      </div>
+      <div class="mern-stack-chips">
+        <span class="ms-chip m">M · MongoDB</span>
+        <span class="ms-chip e">E · Express</span>
+        <span class="ms-chip r">R · React</span>
+        <span class="ms-chip n">N · Node.js</span>
+        <span class="ms-chip auto" id="mernAutoPill">● AUTO-ADD ON</span>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         4-SECOND AUTO-ROTATING HERO SHOWCASE (BLACK RS 200 & GEAR)
+    ========================================================= -->
+    <section class="hero-slider" id="heroSlider" title="Hover to pause slideshow">
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide poster-slide active" data-slide="0">
+          <img src="rs200-hub/assets/rs200-rider-poster.jpg" alt="" class="hero-bg poster-blur" aria-hidden="true">
+          <div class="hero-overlay poster-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow poster-eyebrow">👑 01 / 05 • MERN Full Stack Developer</span>
+            <h2>MERN <span class="purple">FULL STACK</span><br><span class="cyan">DEVELOPER</span> • <span class="purple">RS 200</span></h2>
+            <p>199.5cc Fuel Injected • 24.5 HP @ 9750 rpm • 155 km/h Top Speed. Pure attitude racing cockpit showcasing all my Frontend, Backend, React, JS &amp; SQL projects live.</p>
+          </div>
+          <div class="hero-poster-frame">
+            <img src="rs200-hub/assets/rs200-rider-poster.jpg" alt="Pure Attitude RS 200 Rider Poster" class="hero-poster-img">
+          </div>
+        </div>
+
+        <div class="hero-slide" data-slide="1">
+          <img src="rs200-hub/assets/rs200-black.jpg" alt="Stealth Black Pulsar RS 200" class="hero-bg">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow">🖤 02 / 05 • Stealth Black Machine</span>
+            <h2>BLACK <span class="cyan">PULSAR</span> <span class="purple">RS 200</span><br>AUTO-SYNC GARAGE</h2>
+            <p>Drop any new project folder inside <strong>E:\SLA\FULL STACK</strong> and it auto-adds here! Enter Frontend or Backend, unlock riding gear &amp; run every program live.</p>
+          </div>
+        </div>
+
+        <div class="hero-slide" data-slide="2">
+          <img src="rs200-hub/assets/racing-exhaust.jpg" alt="Carbon Titanium Performance Exhaust" class="hero-bg">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow">🔥 03 / 05 • Performance Exhaust</span>
+            <h2>CARBON <span class="amber">TITANIUM</span><br>RACING <span class="purple">EXHAUST</span></h2>
+            <p>Heat-blued titanium slip-on tuned for raw 200cc revs. Click any section or hold the REV throttle to hear the exhaust crackle and sweep RPM.</p>
+          </div>
+        </div>
+
+        <div class="hero-slide agv-seamless-slide" data-slide="3">
+          <div class="agv-studio-glow" aria-hidden="true"></div>
+          <img src="rs200-hub/assets/agv-winter-test.jpg" alt="AGV Pista GP RR Winter Test Replica Helmet" class="agv-seamless-helmet">
+          <div class="agv-floor-shadow" aria-hidden="true"></div>
+          <div class="hero-overlay agv-seamless-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow agv-winter-eyebrow">💚 04 / 05 • AGV Pista GP RR</span>
+            <h2>AGV <span class="neon-lime">WINTER</span><br><span class="neon-lime">TEST</span> <span class="cyan">REPLICA</span></h2>
+            <p>100% Carbon FIM Homologated AGV Pista GP RR — Rossi fluorescent yellow-green &amp; royal blue replica helmet blended seamlessly into the dark studio.</p>
+          </div>
+        </div>
+
+        <div class="hero-slide" data-slide="4">
+          <img src="rs200-hub/assets/riding-jacket.jpg" alt="Armored Black Riding Jacket and Gloves" class="hero-bg">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow">🧥 05 / 05 • Pro Riding Armor</span>
+            <h2>ARMORED <span class="purple">RIDING</span><br>JACKET &amp; <span class="cyan">GLOVES</span></h2>
+            <p>CE Level-2 shoulder, elbow &amp; carbon-knuckle armor built for long backend sprints — run Backend JS, React &amp; Police360 full-stack builds live.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="slide-arrow prev" id="slidePrev" aria-label="Previous Slide">‹</button>
+      <button type="button" class="slide-arrow next" id="slideNext" aria-label="Next Slide">›</button>
+
+      <div class="slide-bottom">
+        <div class="hero-stats">
+          <div class="stat-pill"><strong id="statTotal">0</strong><span>Programs</span></div>
+          <div class="stat-pill"><strong id="statFe" style="color:var(--cyan);">0</strong><span>Frontend</span></div>
+          <div class="stat-pill"><strong id="statBe" style="color:var(--amber);">0</strong><span>Backend</span></div>
+          <div class="stat-pill"><strong id="statProj" style="color:var(--green);">0</strong><span>Projects</span></div>
+          <div class="stat-pill"><strong id="statDone" style="color:#c084fc;">0%</strong><span>Done</span></div>
+        </div>
+        <div class="slide-dots" id="slideDots">
+          <button type="button" class="s-dot active" data-dot="0" title="Pure Attitude Rider Poster"></button>
+          <button type="button" class="s-dot" data-dot="1" title="Black RS 200"></button>
+          <button type="button" class="s-dot" data-dot="2" title="Racing Exhaust"></button>
+          <button type="button" class="s-dot" data-dot="3" title="AGV Pista GP RR Winter Test"></button>
+          <button type="button" class="s-dot" data-dot="4" title="Riding Jacket"></button>
+        </div>
+      </div>
+      <div class="slide-progress"><div class="slide-progress-fill" id="slideProgress"></div></div>
+    </section>
+
+    <!-- ========================================================
+         IN-PAGE NAVIGATION BAR (BREADCRUMB + AUTO-SYNC + ADD PROJECT)
+    ========================================================= -->
+    <div class="nav-strip" id="navStrip">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <div class="garage-tools">
+        <span class="sync-badge" id="syncBadge" title="Auto-scans E:\SLA\FULL STACK for new projects">● Local</span>
+        <button type="button" class="tool-btn" id="btnRescan" title="Scan folder for newly added projects">↻ Sync</button>
+        <button type="button" class="tool-btn add" id="btnAddProject" title="Add a custom project right into this garage">+ Add Project</button>
+        <button type="button" class="tool-btn" id="btnShortcuts" title="Keyboard shortcuts (?)">?</button>
+      </div>
+      <div class="quick-nav">
+        <button type="button" class="qnav-btn" data-nav-home>🏠 Home</button>
+        <button type="button" class="qnav-btn fe" data-nav-track="frontend">FRONTEND</button>
+        <button type="button" class="qnav-btn be" data-nav-track="backend">BACKEND</button>
+        <button type="button" class="qnav-btn proj" data-nav-track="projects">PROJECTS</button>
+      </div>
+    </div>
+
+    <!-- BIKE-RIDING GADGET REVEAL HUD -->
+    <section class="gadget-hud" id="gadgetHud">
+      <div class="gadget-visual" id="gadgetVisual"></div>
+      <div class="gadget-info">
+        <span class="g-tag" id="gadgetCat">GEAR N • Ignition System</span>
+        <h3 id="gadgetName">Twin-Projector DRL &amp; Smart Key</h3>
+        <p id="gadgetDesc">Pick Frontend, Backend, or Projects below to enter that garage bay and run tasks live!</p>
+      </div>
+      <div class="gadget-spec" id="gadgetSpec"></div>
+    </section>
+
+    <!-- UNLOCKED RIDING KIT STRIP -->
+    <div class="kit-strip" id="kitStrip"></div>
+
+    <!-- ========================================================
+         VIEW 1: HOME PORTAL (3 BIG GATE CARDS + CONTINUE RIDING)
+    ========================================================= -->
+    <section class="view-section active" id="viewHome">
+      <div class="section-head">
+        <h3>SELECT YOUR TRACK</h3>
+        <span>Favicon auto-switches per project • Progress saves automatically</span>
+      </div>
+      <div class="home-showcase">
+        <button type="button" class="rider-poster-card" id="openPosterBtn" title="Click to view full RS 200 poster">
+          <div class="rp-glow"></div>
+          <img src="rs200-hub/assets/rs200-rider-poster.jpg" alt="Pure Attitude Black Pulsar RS 200 Rider Poster">
+          <div class="rp-caption">
+            <span>👑 PURE ATTITUDE • RS 200</span>
+            <small>Click to Zoom ↗</small>
+          </div>
+        </button>
+
+        <div class="portal-grid portal-stack">
+        <button type="button" class="portal-card fe" data-enter="frontend">
+          <div class="portal-num">01</div>
+          <div class="portal-top">
+            <span class="portal-gear">GEAR 1 → 5</span>
+            <span class="portal-count" id="portalFeCount">0 Tasks</span>
+          </div>
+          <h3>FRONTEND</h3>
+          <p>Enter the Frontend Cockpit — HTML, CSS, Bootstrap, Tailwind CSS, JavaScript, React, SQL &amp; Weekend builds.</p>
+          <div class="portal-tags">
+            <span>HTML</span><span>CSS</span><span>Bootstrap</span><span>Tailwind</span><span>JS</span><span>React</span><span>SQL</span>
+          </div>
+          <div class="portal-progress">
+            <div class="pp-bar"><span id="progFeBar" style="background:var(--cyan);"></span></div>
+            <small id="progFeText">0 / 0 Done</small>
+          </div>
+          <div class="portal-cta">ENTER FRONTEND →</div>
+        </button>
+
+        <button type="button" class="portal-card be" data-enter="backend">
+          <div class="portal-num">02</div>
+          <div class="portal-top">
+            <span class="portal-gear">GEAR 5 → 6</span>
+            <span class="portal-count" id="portalBeCount">0 Tasks</span>
+          </div>
+          <h3>BACKEND</h3>
+          <p>Enter the Powertrain Bay — Backend JavaScript logic tasks (console output live) &amp; Backend React apps.</p>
+          <div class="portal-tags">
+            <span>Backend JS</span><span>Closures</span><span>useEffect</span><span>React State</span><span>Router</span>
+          </div>
+          <div class="portal-progress">
+            <div class="pp-bar"><span id="progBeBar" style="background:var(--amber);"></span></div>
+            <small id="progBeText">0 / 0 Done</small>
+          </div>
+          <div class="portal-cta">ENTER BACKEND →</div>
+        </button>
+
+        <button type="button" class="portal-card proj" data-enter="projects">
+          <div class="portal-num">03</div>
+          <div class="portal-top">
+            <span class="portal-gear">TOP GEAR</span>
+            <span class="portal-count" id="portalProjCount">0 Apps</span>
+          </div>
+          <h3>PROJECTS</h3>
+          <p>Launch flagship Police360 full-stack dashboards, Express API backend &amp; any new projects you drop into this folder!</p>
+          <div class="portal-tags">
+            <span>Police360</span><span>LocalStorage</span><span>Node API</span><span>Custom</span>
+          </div>
+          <div class="portal-progress">
+            <div class="pp-bar"><span id="progProjBar" style="background:var(--green);"></span></div>
+            <small id="progProjText">0 / 0 Done</small>
+          </div>
+          <div class="portal-cta">ENTER PROJECTS →</div>
+        </button>
+        </div>
+      </div>
+
+      <!-- CONTINUE RIDING / RECENT RUNS -->
+      <div class="recent-wrap" id="recentWrap" style="display:none;">
+        <div class="section-head" style="margin-top:26px;">
+          <h3 style="font-size:21px;">⚡ CONTINUE RIDING</h3>
+          <span>Quick-resume your last run programs</span>
+        </div>
+        <div class="recent-grid" id="recentGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         VIEW 2: TRACK GARAGE BAYS (INSIDE FRONTEND / BACKEND)
+    ========================================================= -->
+    <section class="view-section" id="viewTrack">
+      <div class="section-head">
+        <div>
+          <h3 id="trackViewTitle">FRONTEND GARAGE BAYS</h3>
+          <p class="section-sub" id="trackViewSub">Choose a module bay below to view &amp; run its tasks right inside this page.</p>
+        </div>
+        <button type="button" class="back-pill" id="btnBackHome">← Back to Home</button>
+      </div>
+      <div class="bay-grid" id="bayGrid"></div>
+    </section>
+
+    <!-- ========================================================
+         VIEW 3: MODULE TASK ARENA + LIVE IN-PAGE RUNNER
+    ========================================================= -->
+    <section class="view-section" id="viewTasks">
+      <div class="section-head">
+        <div>
+          <h3 id="tasksViewTitle">TASKS</h3>
+          <p class="section-sub" id="tasksViewSub">Click any racing card to run it directly inside the cockpit below.</p>
+        </div>
+        <div class="tasks-head-actions">
+          <div class="search-wrap">
+            <input type="search" id="taskSearch" placeholder="Search task, Day, JS, React...">
+          </div>
+          <button type="button" class="back-pill" id="btnBackTrack">← Back</button>
+        </div>
+      </div>
+
+      <!-- Quick Sibling Module Switcher + Status Filter -->
+      <div class="arena-toolbar">
+        <div class="module-tabs" id="moduleTabs"></div>
+        <div class="status-filters" id="statusFilters">
+          <button type="button" class="sf-btn active" data-sf="all">All</button>
+          <button type="button" class="sf-btn" data-sf="fav">★ Fav</button>
+          <button type="button" class="sf-btn" data-sf="done">✓ Done</button>
+          <button type="button" class="sf-btn" data-sf="todo">○ Todo</button>
+        </div>
+      </div>
+
+      <!-- IN-PAGE EXECUTION STAGE -->
+      <section class="runner-stage" id="runnerStage">
+        <div class="runner-header">
+          <div class="runner-title-wrap">
+            <img id="runnerFavIcon" class="runner-fav" src="rs200-hub/favicons/rs200.svg" alt="">
+            <div>
+              <h3 id="runnerTitle">Select a task to run</h3>
+              <p id="runnerPath"></p>
+            </div>
+          </div>
+          <div class="runner-controls">
+            <button type="button" class="r-btn back-accent" id="btnStageBack" title="Back to Task List">← Back</button>
+            <button type="button" class="r-btn" id="btnFavCurrent" title="Favorite task">☆ Fav</button>
+            <button type="button" class="r-btn" id="btnDoneCurrent" title="Mark task completed">○ Done</button>
+            <button type="button" class="r-btn" id="btnPrevTask">← Prev</button>
+            <button type="button" class="r-btn" id="btnNextTask">Next →</button>
+            <button type="button" class="r-btn primary" id="btnRerun">↻ Re-Run</button>
+            <button type="button" class="r-btn" id="btnFullscreen">⤢ Full</button>
+            <a class="r-btn" id="btnOpenRaw" target="_blank" rel="noopener">↗ Raw</a>
+            <button type="button" class="r-btn" id="btnCloseStage">✕</button>
+          </div>
+        </div>
+
+        <div class="runner-tabs">
+          <button type="button" class="rtab active" data-rtab="output">▶ Live Output</button>
+          <button type="button" class="rtab" data-rtab="console">🖥 Telemetry Console</button>
+          <button type="button" class="rtab" data-rtab="code">&lt;/&gt; Source Code</button>
+        </div>
+
+        <div class="runner-body">
+          <div class="runner-pane active" id="paneOutput"></div>
+          <div class="runner-pane" id="paneConsole">
+            <div class="console-panel" style="border-left:0;">
+              <div class="console-head">
+                <span>⚡ FULL EXECUTION LOGS</span>
+                <button type="button" class="r-btn" id="btnClearFullLog" style="padding:3px 9px;font-size:11px;">Clear Logs</button>
+              </div>
+              <div class="console-logs" id="fullConsoleLogs"></div>
+            </div>
+          </div>
+          <div class="runner-pane" id="paneCode">
+            <div class="code-pane">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <div class="code-file-tabs" id="codeFileTabs" style="margin-bottom:0;"></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="r-btn" id="btnCopyPath">Copy Path</button>
+                  <button type="button" class="r-btn" id="btnDownloadCode">⬇ Download</button>
+                  <button type="button" class="r-btn primary" id="btnCopyCode">Copy Code</button>
+                </div>
+              </div>
+              <pre class="code-block" id="codeBlock"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DISTINCT MOTORSPORT TASK CARDS -->
+      <div class="task-list-grid" id="taskGrid"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       MODAL: + ADD PROJECT (SAVED PERMANENTLY!)
+  ========================================================= -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>+ ADD NEW PROJECT</h3>
+        <button type="button" class="r-btn" id="closeAddModal">✕</button>
+      </div>
+      <p class="modal-sub">Add a live HTML/JS mini-project, external URL, or note directly to the garage — or simply drop any project folder into <code>E:\SLA\FULL STACK\</code> and click <strong>↻ Sync</strong>!</p>
+      <form id="addProjectForm" class="modal-form">
+        <div class="mf-row">
+          <label>Project Title *
+            <input type="text" id="apTitle" required placeholder="e.g. RS 200 Speed Calculator">
+          </label>
+          <label>Day / Tag
+            <input type="text" id="apDay" placeholder="e.g. Day 13 or Mini App" value="Custom">
+          </label>
+        </div>
+        <div class="mf-row">
+          <label>Track
+            <select id="apTrack">
+              <option value="frontend">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="projects" selected>Projects</option>
+            </select>
+          </label>
+          <label>Module
+            <select id="apModule">
+              <option value="html">HTML &amp; Basics</option>
+              <option value="css">CSS</option>
+              <option value="bootstrap">Bootstrap</option>
+              <option value="tailwind">Tailwind</option>
+              <option value="javascript">JavaScript</option>
+              <option value="react">React</option>
+              <option value="sql">SQL</option>
+              <option value="weekend">Weekend &amp; Extra</option>
+              <option value="be-js">Backend JS</option>
+              <option value="be-react">Backend React</option>
+              <option value="projects" selected>Projects</option>
+            </select>
+          </label>
+        </div>
+        <label>Description
+          <input type="text" id="apDesc" placeholder="Short summary of what this project does">
+        </label>
+        <div class="mf-row">
+          <label>Run Mode
+            <select id="apMode">
+              <option value="html" selected>Live HTML / JS Snippet (runs in-page)</option>
+              <option value="url">External / Local URL</option>
+              <option value="note">Code / Text Notes</option>
+            </select>
+          </label>
+          <label>Badge
+            <input type="text" id="apBadge" value="New">
+          </label>
+        </div>
+        <label id="apUrlWrap" style="display:none;">Project URL
+          <input type="url" id="apUrl" placeholder="http://localhost:3000 or https://...">
+        </label>
+        <label id="apCodeWrap">Code / HTML / Notes
+          <textarea id="apCode" rows="6" placeholder="<h2>Hello RS 200!</h2>&#10;<script>console.log('Running live!');</script>"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="r-btn" id="cancelAddModal">Cancel</button>
+          <button type="submit" class="r-btn primary">💾 Save &amp; Add to Garage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: KEYBOARD SHORTCUTS (?)
+  ========================================================= -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-head">
+        <h3>⌨ COCKPIT SHORTCUTS</h3>
+        <button type="button" class="r-btn" id="closeHelpModal">✕</button>
+      </div>
+      <div class="shortcut-list">
+        <div><kbd>R</kbd> Hold to redline RS 200 exhaust</div>
+        <div><kbd>M</kbd> Mute / unmute exhaust sound</div>
+        <div><kbd>←</kbd> / <kbd>→</kbd> Previous / next task</div>
+        <div><kbd>S</kbd> Auto-sync &amp; rescan project folder</div>
+        <div><kbd>?</kbd> Toggle shortcuts help</div>
+        <div><kbd>Esc</kbd> Close modal / exit fullscreen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: FULL RS 200 RIDER POSTER LIGHTBOX
+  ========================================================= -->
+  <div class="modal-backdrop" id="posterModal">
+    <div class="poster-lightbox">
+      <button type="button" class="r-btn poster-close" id="closePosterModal">✕ Close</button>
+      <img src="rs200-hub/assets/rs200-rider-poster.jpg" alt="Pure Attitude Black Pulsar RS 200 Full Poster">
+    </div>
+  </div>
+
+  <script src="rs200-hub/tasks-data.js"></script>
+  <script src="rs200-hub/gadgets.js"></script>
+  <script src="rs200-hub/audio-engine.js"></script>
+  <script src="rs200-hub/app.js"></script>
+</body>
+</html>

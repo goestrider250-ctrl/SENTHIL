@@ -1,22 +1,18 @@
-
 import { useEffect, useState } from "react";
+import { API } from "../config/api";
+import dailyReportBg from "../assets/daily-report-card.jpg";
 
 const DailyReport = () => {
-
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const getReport = async () => {
-
     setLoading(true);
     setError("");
 
     try {
-      const res = await fetch(
-        "http://127.0.0.1:5000/api/daily-report"
-      );
-
+      const res = await fetch(`${API}/api/daily-report`);
       const data = await res.json();
 
       if (!res.ok) {
@@ -24,7 +20,6 @@ const DailyReport = () => {
       }
 
       setReport(data);
-
     } catch (err) {
       setError(err.message || "Backend connection failed");
     } finally {
@@ -46,327 +41,252 @@ const DailyReport = () => {
       value: report?.crime ?? 0,
       icon: "⚠",
       color: "text-red-400",
-      border: "border-red-500"
+      border: "border-red-500",
     },
     {
       title: "Cybercrime Reports",
       value: report?.cybercrime ?? 0,
       icon: "⌘",
-      color: "text-blue-400",
-      border: "border-blue-500"
+      color: "text-cyan-400",
+      border: "border-cyan-500",
     },
     {
       title: "Women Safety",
       value: report?.women ?? 0,
       icon: "♙",
       color: "text-pink-400",
-      border: "border-pink-500"
+      border: "border-pink-500",
     },
     {
       title: "Traffic Reports",
       value: report?.traffic ?? 0,
       icon: "▣",
-      color: "text-yellow-400",
-      border: "border-yellow-500"
-    }
+      color: "text-amber-400",
+      border: "border-amber-500",
+    },
   ];
 
   return (
+    <div
+      className="relative min-h-screen bg-slate-950 bg-cover bg-center bg-fixed text-white print-container"
+      style={{ backgroundImage: `url(${dailyReportBg})` }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-950/92 via-slate-950/82 to-sky-950/70 pointer-events-none no-print" />
 
-    <div className="p-5 md:p-8 text-white space-y-7">
+      <div className="relative z-10 p-5 md:p-8 space-y-6">
+        {/* HERO BANNER */}
+        <div className="relative overflow-hidden rounded-2xl border border-sky-500/35 shadow-2xl shadow-sky-950/40">
+          <img
+            src={dailyReportBg}
+            alt="Daily Intelligence Report"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-55 no-print"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-sky-950/40 no-print" />
+          <div className="relative p-6 md:p-10 flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <span className="inline-block px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-bold tracking-[2px]">
+                TAMIL NADU POLICE • DAILY BRIEFING
+              </span>
+              <h1 className="text-3xl md:text-4xl font-bold mt-3">
+                Daily Intelligence Report
+              </h1>
+              <p className="text-slate-300 mt-2 text-sm md:text-base">
+                Statewide Crime & Safety Monitoring Summary
+              </p>
+            </div>
 
-      {/* HEADER */}
+            <div className="flex gap-3">
+              <button
+                onClick={getReport}
+                disabled={loading}
+                className="bg-slate-800/90 hover:bg-slate-700 border border-slate-600 disabled:opacity-50 px-5 py-3 rounded-xl font-medium"
+              >
+                ↻ Refresh
+              </button>
 
-      <div className="flex flex-wrap justify-between items-center gap-4">
-
-        <div>
-          <p className="text-blue-400 text-xs font-bold tracking-[3px]">
-            TAMIL NADU POLICE
-          </p>
-
-          <h1 className="text-3xl font-bold mt-2">
-            Daily Intelligence Report
-          </h1>
-
-          <p className="text-slate-400 mt-2">
-            Statewide Crime & Safety Monitoring
-          </p>
+              <button
+                onClick={handlePrint}
+                disabled={!report || loading}
+                className="bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 disabled:opacity-50 px-5 py-3 rounded-xl font-semibold"
+              >
+                Print Report
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="flex gap-3">
-
-          <button
-            onClick={getReport}
-            disabled={loading}
-            className="bg-slate-700 hover:bg-slate-600 disabled:opacity-50 px-5 py-3 rounded-lg"
-          >
-            ↻ Refresh
-          </button>
-
-          <button
-            onClick={handlePrint}
-            disabled={!report || loading}
-            className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 px-5 py-3 rounded-lg"
-          >
-            Print Report
-          </button>
-
-        </div>
-
-      </div>
-
-      {/* REPORT STATUS */}
-
-      <div className="bg-slate-900 border border-slate-700 rounded-xl p-5 flex flex-wrap justify-between gap-3">
-
-        <div>
-          <p className="text-slate-400 text-sm">
-            GENERATED DATE
-          </p>
-
-          <h2 className="text-lg font-bold mt-2">
-            {new Date().toLocaleDateString("en-IN")}
-          </h2>
-        </div>
-
-        <div>
-          <p className="text-slate-400 text-sm">
-            REPORT STATUS
-          </p>
-
-          <p className="text-green-400 font-semibold mt-2">
-            ● DATABASE REPORT
-          </p>
-        </div>
-
-        <div>
-          <p className="text-slate-400 text-sm">
-            SYSTEM
-          </p>
-
-          <p className="text-blue-400 font-semibold mt-2">
-            POLICE360 v1.0
-          </p>
-        </div>
-
-      </div>
-
-      {/* LOADING */}
-
-      {loading && (
-        <div className="bg-slate-900 rounded-xl p-10 text-center">
-          <p className="text-blue-400">
-            Loading Intelligence Report...
-          </p>
-        </div>
-      )}
-
-      {/* ERROR */}
-
-      {!loading && error && (
-        <div className="bg-red-950/30 border border-red-800 rounded-xl p-6">
-
-          <p className="text-red-400 font-semibold">
-            Report Loading Failed
-          </p>
-
-          <p className="text-slate-300 text-sm mt-2">
-            {error}
-          </p>
-
-          <button
-            onClick={getReport}
-            className="bg-red-700 px-5 py-2 rounded-lg mt-4"
-          >
-            Try Again
-          </button>
-
-        </div>
-      )}
-
-      {/* REPORT CONTENT */}
-
-      {!loading && !error && report && (
-        <>
-
-          {/* STATISTICS */}
+        {/* REPORT STATUS */}
+        <div className="bg-slate-900/85 backdrop-blur-md border border-sky-500/25 rounded-2xl p-5 flex flex-wrap justify-between gap-3 shadow-xl">
+          <div>
+            <p className="text-slate-400 text-xs uppercase tracking-wider">
+              Generated Date
+            </p>
+            <h2 className="text-lg font-bold mt-1">
+              {report?.date || new Date().toLocaleDateString("en-IN")}
+            </h2>
+          </div>
 
           <div>
+            <p className="text-slate-400 text-xs uppercase tracking-wider">
+              Report Status
+            </p>
+            <p className="text-emerald-400 font-semibold mt-1">
+              ● DATABASE REPORT
+            </p>
+          </div>
 
-            <h2 className="text-xl font-bold mb-5">
-              Daily Crime Statistics
-            </h2>
+          <div>
+            <p className="text-slate-400 text-xs uppercase tracking-wider">
+              System
+            </p>
+            <p className="text-sky-400 font-semibold mt-1">POLICE360 v1.0</p>
+          </div>
+        </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        {/* LOADING */}
+        {loading && (
+          <div className="bg-slate-900/85 backdrop-blur-md rounded-2xl p-10 text-center border border-slate-700">
+            <p className="text-sky-400">Loading Intelligence Report...</p>
+          </div>
+        )}
 
-              {stats.map((item) => (
+        {/* ERROR */}
+        {!loading && error && (
+          <div className="bg-red-950/60 backdrop-blur-md border border-red-500/40 rounded-2xl p-6">
+            <p className="text-red-300 font-semibold">Report Loading Failed</p>
+            <p className="text-slate-200 text-sm mt-2">{error}</p>
+            <button
+              onClick={getReport}
+              className="bg-red-700 hover:bg-red-600 px-5 py-2 rounded-lg mt-4"
+            >
+              Try Again
+            </button>
+          </div>
+        )}
 
-                <div
-                  key={item.title}
-                  className={`bg-slate-900 border border-slate-700 border-l-4 ${item.border} rounded-xl p-6`}
-                >
+        {/* REPORT CONTENT */}
+        {!loading && !error && report && (
+          <>
+            <div>
+              <h2 className="text-xl font-bold mb-4">Daily Crime Statistics</h2>
 
-                  <div className="flex justify-between items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                {stats.map((item) => (
+                  <div
+                    key={item.title}
+                    className={`bg-slate-900/85 backdrop-blur-md border border-slate-700/80 border-l-4 ${item.border} rounded-2xl p-6 shadow-xl`}
+                  >
+                    <div className="flex justify-between items-center">
+                      <p className="text-slate-300 text-sm">{item.title}</p>
+                      <span className="text-2xl">{item.icon}</span>
+                    </div>
 
-                    <p className="text-slate-400 text-sm">
-                      {item.title}
+                    <h2 className={`text-4xl font-bold mt-4 ${item.color}`}>
+                      {item.value}
+                    </h2>
+
+                    <p className="text-slate-400 text-xs mt-2">
+                      Registered reports today
                     </p>
-
-                    <span className="text-2xl">
-                      {item.icon}
-                    </span>
-
                   </div>
+                ))}
+              </div>
+            </div>
 
-                  <h2 className={`text-4xl font-bold mt-5 ${item.color}`}>
-                    {item.value}
-                  </h2>
-
-                  <p className="text-slate-500 text-xs mt-3">
-                    Registered reports today
+            {/* HIGH RISK LOCATIONS */}
+            <div className="bg-slate-900/85 backdrop-blur-md border border-sky-500/25 rounded-2xl p-6 shadow-xl">
+              <div className="flex justify-between items-center flex-wrap gap-3 mb-5">
+                <div>
+                  <h2 className="text-xl font-bold">High-Risk Locations</h2>
+                  <p className="text-slate-400 text-sm mt-1">
+                    Areas requiring additional monitoring
                   </p>
-
                 </div>
 
-              ))}
-
-            </div>
-
-          </div>
-
-          {/* HIGH RISK LOCATIONS */}
-
-          <div className="bg-slate-900 border border-slate-700 rounded-xl p-6">
-
-            <div className="flex justify-between items-center flex-wrap gap-3 mb-6">
-
-              <div>
-                <h2 className="text-xl font-bold">
-                  High-Risk Locations
-                </h2>
-
-                <p className="text-slate-400 text-sm mt-2">
-                  Areas requiring additional monitoring
-                </p>
+                <span className="bg-red-500/20 border border-red-400/40 text-red-300 px-4 py-1.5 rounded-full text-xs font-bold">
+                  RISK ANALYSIS
+                </span>
               </div>
 
-              <span className="bg-red-950 text-red-400 px-4 py-2 rounded-lg text-sm">
-                RISK ANALYSIS
-              </span>
-
-            </div>
-
-            {report.high_risk_locations?.length > 0 ? (
-
-              <div className="overflow-x-auto">
-
-                <table className="w-full text-left">
-
-                  <thead>
-                    <tr className="border-b border-slate-700 text-slate-400 text-sm">
-                      <th className="p-4">S.No</th>
-                      <th className="p-4">Area Name</th>
-                      <th className="p-4">Crime Count</th>
-                      <th className="p-4">Risk Level</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-
-                    {report.high_risk_locations.map((item, index) => (
-
-                      <tr
-                        key={item.area_name || index}
-                        className="border-b border-slate-800 hover:bg-slate-800"
-                      >
-
-                        <td className="p-4 text-slate-400">
-                          {index + 1}
-                        </td>
-
-                        <td className="p-4 font-semibold">
-                          {item.area_name}
-                        </td>
-
-                        <td className="p-4">
-                          {item.crime_count}
-                        </td>
-
-                        <td className="p-4">
-
-                          <span className={`px-3 py-1 rounded-lg text-xs font-bold ${
-                            item.risk_level?.toLowerCase() === "critical"
-                              ? "bg-purple-950 text-purple-400"
-                              : "bg-red-950 text-red-400"
-                          }`}>
-                            {item.risk_level}
-                          </span>
-
-                        </td>
-
+              {report.high_risk_locations?.length > 0 ? (
+                <div className="overflow-x-auto rounded-xl border border-slate-700/80">
+                  <table className="w-full text-left">
+                    <thead>
+                      <tr className="bg-slate-950/90 text-sky-200 text-sm">
+                        <th className="p-4">S.No</th>
+                        <th className="p-4">Area Name</th>
+                        <th className="p-4">Crime Count</th>
+                        <th className="p-4">Risk Level</th>
                       </tr>
+                    </thead>
 
-                    ))}
+                    <tbody className="divide-y divide-slate-800">
+                      {report.high_risk_locations.map((item, index) => (
+                        <tr
+                          key={item.area_name || index}
+                          className="hover:bg-slate-800/60 transition"
+                        >
+                          <td className="p-4 text-slate-400">{index + 1}</td>
+                          <td className="p-4 font-semibold text-white">
+                            {item.area_name}
+                          </td>
+                          <td className="p-4 text-slate-200">
+                            {item.crime_count}
+                          </td>
+                          <td className="p-4">
+                            <span
+                              className={`px-3 py-1 rounded-full text-xs font-bold ${
+                                item.risk_level?.toLowerCase() === "critical"
+                                  ? "bg-purple-500/20 border border-purple-400/40 text-purple-300"
+                                  : "bg-red-500/20 border border-red-400/40 text-red-300"
+                              }`}
+                            >
+                              {item.risk_level}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="text-slate-400 text-center py-10">
+                  No High-Risk Locations Found
+                </p>
+              )}
+            </div>
 
-                  </tbody>
+            {/* SUMMARY */}
+            <div className="bg-slate-900/85 backdrop-blur-md border border-sky-500/30 rounded-2xl p-6 shadow-xl">
+              <h2 className="text-xl font-bold mb-3">Intelligence Summary</h2>
 
-                </table>
-
-              </div>
-
-            ) : (
-
-              <p className="text-slate-400 text-center py-10">
-                No High-Risk Locations Found
+              <p className="text-slate-200 leading-7">
+                Daily report contains {report.crime ?? 0} crime reports,{" "}
+                {report.cybercrime ?? 0} cybercrime reports,{" "}
+                {report.women ?? 0} women safety reports and{" "}
+                {report.traffic ?? 0} traffic reports.
               </p>
 
-            )}
+              <p className="text-amber-300 text-sm mt-4">
+                Note: This report is generated from the POLICE360 demonstration
+                database. It is not an official Tamil Nadu Police intelligence
+                report.
+              </p>
+            </div>
 
-          </div>
-
-          {/* SUMMARY */}
-
-          <div className="bg-slate-900 border border-blue-500/30 rounded-xl p-6">
-
-            <h2 className="text-xl font-bold mb-4">
-              Intelligence Summary
-            </h2>
-
-            <p className="text-slate-300 leading-7">
-              Daily report contains {report.crime ?? 0} crime reports,
-              {" "}{report.cybercrime ?? 0} cybercrime reports,
-              {" "}{report.women ?? 0} women safety reports
-              and {report.traffic ?? 0} traffic reports.
-            </p>
-
-            <p className="text-yellow-400 text-sm mt-5">
-              Note: This report is generated from the POLICE360
-              demonstration database. It is not an official Tamil Nadu
-              Police intelligence report.
-            </p>
-
-          </div>
-
-          {/* FOOTER */}
-
-          <div className="text-center text-slate-500 text-xs py-5">
-
-            POLICE360 | TAMIL NADU STATE COMMAND CENTRE
-
-            <p className="mt-2">
-              Daily Intelligence Report - Hackathon Demonstration
-            </p>
-
-          </div>
-
-        </>
-      )}
+            <div className="text-center text-slate-400 text-xs py-4">
+              POLICE360 | TAMIL NADU STATE COMMAND CENTRE
+              <p className="mt-1">
+                Daily Intelligence Report - Hackathon Demonstration
+              </p>
+            </div>
+          </>
+        )}
+      </div>
 
       {/* PRINT CSS */}
-
       <style>{`
         @media print {
-
           body {
             background: white !important;
             color: black !important;
@@ -374,8 +294,14 @@ const DailyReport = () => {
 
           aside,
           header,
-          button {
+          button,
+          .no-print {
             display: none !important;
+          }
+
+          .print-container {
+            background: white !important;
+            background-image: none !important;
           }
 
           main,
@@ -388,18 +314,12 @@ const DailyReport = () => {
           * {
             color: black !important;
             box-shadow: none !important;
+            background-color: transparent !important;
             print-color-adjust: exact;
             -webkit-print-color-adjust: exact;
           }
-
-          .bg-slate-900,
-          .bg-slate-800 {
-            background: white !important;
-          }
-
         }
       `}</style>
-
     </div>
   );
 };

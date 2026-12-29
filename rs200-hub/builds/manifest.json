@@ -1,0 +1,218 @@
+[
+  {
+    "slug": "2-task-1-police360",
+    "rel": "2/Task-1/police360",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\2-task-1-police360"
+  },
+  {
+    "slug": "2-task-1-police360-localstorage",
+    "rel": "2/Task-1/police360-localstorage",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\2-task-1-police360-localstorage"
+  },
+  {
+    "slug": "backend-react-day-10-task-1-usestate",
+    "rel": "BACKEND/REACT/Day-10/Task-1/usestate",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-10-task-1-usestate"
+  },
+  {
+    "slug": "backend-react-day-10-task-2-create",
+    "rel": "BACKEND/REACT/Day-10/Task-2/Create",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-10-task-2-create"
+  },
+  {
+    "slug": "backend-react-day-11-task-1-my-react",
+    "rel": "BACKEND/REACT/Day-11/Task-1/my-react",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-11-task-1-my-react"
+  },
+  {
+    "slug": "backend-react-day-11-task-2-handler",
+    "rel": "BACKEND/REACT/Day-11/Task-2/Handler",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-11-task-2-handler"
+  },
+  {
+    "slug": "backend-react-day-11-task-3-users",
+    "rel": "BACKEND/REACT/Day-11/Task-3/Users",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-11-task-3-users"
+  },
+  {
+    "slug": "backend-react-day-12-task-1-timer",
+    "rel": "BACKEND/REACT/Day-12/Task-1/timer",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-12-task-1-timer"
+  },
+  {
+    "slug": "backend-react-day-12-task-2-array",
+    "rel": "BACKEND/REACT/Day-12/Task-2/array",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-12-task-2-array"
+  },
+  {
+    "slug": "backend-react-day-12-task-3-time",
+    "rel": "BACKEND/REACT/Day-12/Task-3/time",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-12-task-3-time"
+  },
+  {
+    "slug": "backend-react-day-12-task-4-settimeout",
+    "rel": "BACKEND/REACT/Day-12/Task-4/setTimeout",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-12-task-4-settimeout"
+  },
+  {
+    "slug": "backend-react-day-12-task-5-new",
+    "rel": "BACKEND/REACT/Day-12/Task-5/new",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-12-task-5-new"
+  },
+  {
+    "slug": "backend-react-day-2-task-1",
+    "rel": "BACKEND/REACT/Day-2/Task-1",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-2-task-1"
+  },
+  {
+    "slug": "backend-react-day-3-task-1-logo-products",
+    "rel": "BACKEND/REACT/Day-3/Task-1/logo products",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-3-task-1-logo-products"
+  },
+  {
+    "slug": "backend-react-day-4-projectfile",
+    "rel": "BACKEND/REACT/Day-4/projectfile",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-4-projectfile"
+  },
+  {
+    "slug": "backend-react-day-5-rounded",
+    "rel": "BACKEND/REACT/Day-5/rounded",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-5-rounded"
+  },
+  {
+    "slug": "backend-react-day-6-task-1-array",
+    "rel": "BACKEND/REACT/Day-6/Task-1/array",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-6-task-1-array"
+  },
+  {
+    "slug": "backend-react-day-6-task-2-run",
+    "rel": "BACKEND/REACT/Day-6/Task-2/run",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-6-task-2-run"
+  },
+  {
+    "slug": "backend-react-day-7-task-1-arayy",
+    "rel": "BACKEND/REACT/Day-7/Task-1/Arayy",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-7-task-1-arayy"
+  },
+  {
+    "slug": "backend-react-day-7-task-2-object",
+    "rel": "BACKEND/REACT/Day-7/Task-2/object",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-7-task-2-object"
+  },
+  {
+    "slug": "backend-react-day-7-task-3-arrayofobject",
+    "rel": "BACKEND/REACT/Day-7/Task-3/arrayofobject",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-7-task-3-arrayofobject"
+  },
+  {
+    "slug": "backend-react-day-8-usestates",
+    "rel": "BACKEND/REACT/Day-8/usestates",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-8-usestates"
+  },
+  {
+    "slug": "backend-react-day-9-state",
+    "rel": "BACKEND/REACT/Day-9/state",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\backend-react-day-9-state"
+  },
+  {
+    "slug": "frontend-example-no4-myapp",
+    "rel": "FRONTEND/example/no4/myapp",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-example-no4-myapp"
+  },
+  {
+    "slug": "frontend-react-day1-my-app",
+    "rel": "FRONTEND/React/Day1/my-app",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day1-my-app"
+  },
+  {
+    "slug": "frontend-react-day10-react10",
+    "rel": "FRONTEND/React/Day10/react10",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day10-react10"
+  },
+  {
+    "slug": "frontend-react-day11-user-registration",
+    "rel": "FRONTEND/React/Day11/user-registration",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day11-user-registration"
+  },
+  {
+    "slug": "frontend-react-day12-register-login",
+    "rel": "FRONTEND/React/Day12/register-login",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day12-register-login"
+  },
+  {
+    "slug": "frontend-react-day2-my-app",
+    "rel": "FRONTEND/React/Day2/my-app",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day2-my-app"
+  },
+  {
+    "slug": "frontend-react-day3-my-app",
+    "rel": "FRONTEND/React/Day3/my-app",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day3-my-app"
+  },
+  {
+    "slug": "frontend-react-day6-my-app",
+    "rel": "FRONTEND/React/Day6/my-app",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day6-my-app"
+  },
+  {
+    "slug": "frontend-react-day7-my-app",
+    "rel": "FRONTEND/React/Day7/my-app",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day7-my-app"
+  },
+  {
+    "slug": "frontend-react-day8-my-app",
+    "rel": "FRONTEND/React/Day8/my-app",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day8-my-app"
+  },
+  {
+    "slug": "frontend-react-day9-my-app",
+    "rel": "FRONTEND/React/Day9/my-app",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-react-day9-my-app"
+  },
+  {
+    "slug": "frontend-weekend-diwali-celebration",
+    "rel": "FRONTEND/weekend/diwali-celebration",
+    "ok": true,
+    "outDir": "E:\\SLA\\FULL STACK\\rs200-hub\\builds\\frontend-weekend-diwali-celebration"
+  },
+  {
+    "slug": "police-police360-new-frontend",
+    "rel": "POLICE/POLICE360-NEW/frontend",
+    "ok": false,
+    "reason": "\u001b[31mBuild failed with 1 error:\n\n[MISSING_EXPORT] \"default\" is not exported by \"FULL STACK/POLICE/POLICE360-NEW/frontend/src/App.jsx\".\n   ╭─[ FULL STACK/POLICE/POLICE360-NEW/frontend/src/main.jsx:4:8 "
+  }
+]

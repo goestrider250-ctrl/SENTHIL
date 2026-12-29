@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1c0d16"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#f472b6" stroke-width="2.5"/>
+  <!-- Glowing Diya / Flame for Weekend & Diwali -->
+  <path d="M32 10C38 19 41 25 32 33C23 25 26 19 32 10Z" fill="#ffb300" stroke="#fde68a" stroke-width="1.5"/>
+  <path d="M32 17C35 22 36 25 32 29C28 25 29 22 32 17Z" fill="#ffffff"/>
+  <path d="M12 36H52C50 47 42 52 32 52C22 52 14 47 12 36Z" fill="#db2777" stroke="#f9a8d4" stroke-width="2"/>
+</svg>

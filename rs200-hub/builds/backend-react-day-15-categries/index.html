@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script>
+(function(){
+  if (window.__RS200_BRIDGE__) return;
+  window.__RS200_BRIDGE__ = true;
+  function send(level, args){
+    try {
+      if (!parent || parent === window) return;
+      var safe = Array.prototype.slice.call(args).map(function(x){
+        if (x instanceof Error) return x.name + ': ' + x.message;
+        if (typeof x === 'object' && x !== null) {
+          try { return JSON.parse(JSON.stringify(x)); } catch(e){ return String(x); }
+        }
+        return x;
+      });
+      parent.postMessage({ type: 'RS200_REACT_LOG', href: location.href, level: level, args: safe }, '*');
+    } catch(e){}
+  }
+  ['log','info','warn','error'].forEach(function(m){
+    var orig = console[m];
+    console[m] = function(){
+      send(m, arguments);
+      if (orig) return orig.apply(console, arguments);
+    };
+  });
+  window.addEventListener('error', function(e){
+    send('error', [e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')]);
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    send('error', ['Unhandled Promise:', e.reason]);
+  });
+})();
+</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>categries</title>
+    <script type="module" crossorigin src="./assets/index-ClGwyt-W.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

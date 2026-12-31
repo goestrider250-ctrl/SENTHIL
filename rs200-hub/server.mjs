@@ -31,9 +31,17 @@ const MIME = {
 
 let lastScan = writeTasksBundle().meta;
 let watchTimer = null;
-let autoBuilding = new Set();
+const autoBuilding = new Set();
+const sseClients = new Set();
 
-// Automatically rescan & auto-build any newly dropped React project inside E:\SLA\FULL STACK
+function broadcastSync(payload) {
+  const msg = `data: ${JSON.stringify(payload)}\n\n`;
+  for (const res of sseClients) {
+    try { res.write(msg); } catch { sseClients.delete(res); }
+  }
+}
+
+// Automatically rescan, auto-build new React projects, AND push updates live over SSE!
 function startWatcher() {
   try {
     fs.watch(ROOT, { recursive: true }, (eventType, filename) => {
@@ -50,16 +58,19 @@ function startWatcher() {
         try {
           const { tasks, meta } = writeTasksBundle();
           lastScan = meta;
-          console.log(`[AUTO-SYNC] Detected change (${norm}) -> ${lastScan.total} projects indexed`);
-          // Auto-build newly added runnable React projects!
+          console.log(`[AUTO-SYNC] ${norm} -> ${lastScan.total} projects indexed`);
+          broadcastSync({ type: 'sync', file: norm, total: meta.total, lastScan: meta.generatedAt, tasks });
+
           for (const t of tasks) {
             if (t.type === 'react-build' && t.needsBuild && !autoBuilding.has(t.relPath)) {
               autoBuilding.add(t.relPath);
-              console.log(`[AUTO-BUILD] Building new React project: ${t.relPath}`);
+              console.log(`[AUTO-BUILD] Building: ${t.relPath}`);
               const res = await buildSingleReactApp(t.relPath);
               if (res.ok) {
-                lastScan = writeTasksBundle().meta;
+                const updated = writeTasksBundle();
+                lastScan = updated.meta;
                 console.log(`[AUTO-BUILD] Ready -> ${t.relPath}`);
+                broadcastSync({ type: 'sync', file: t.relPath, total: updated.meta.total, lastScan: updated.meta.generatedAt, tasks: updated.tasks });
               }
               autoBuilding.delete(t.relPath);
             }
@@ -67,9 +78,9 @@ function startWatcher() {
         } catch (err) {
           console.error('[AUTO-SYNC] Error:', err.message);
         }
-      }, 900);
+      }, 600);
     });
-    console.log('[AUTO-SYNC] Watching E:\\SLA\\FULL STACK for newly added projects (auto-build ON)...');
+    console.log('[AUTO-SYNC] Real-time watcher + SSE live push active on E:\\SLA\\FULL STACK');
   } catch (err) {
     console.warn('[AUTO-SYNC] Watcher unavailable:', err.message);
   }
@@ -102,35 +113,43 @@ function readCustomList() {
   try {
     const data = JSON.parse(fs.readFileSync(CUSTOM_FILE, 'utf8'));
     return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }
 
 function writeCustomList(list) {
   fs.writeFileSync(CUSTOM_FILE, JSON.stringify(list, null, 2), 'utf8');
-  lastScan = writeTasksBundle().meta;
+  const updated = writeTasksBundle();
+  lastScan = updated.meta;
+  broadcastSync({ type: 'sync', total: updated.meta.total, lastScan: updated.meta.generatedAt, tasks: updated.tasks });
 }
 
 const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url || '/', `http://localhost:${PORT}`);
   const pathname = decodeURIComponent(urlObj.pathname);
 
+  // ---------------- REAL-TIME SSE STREAM ----------------
+  if (pathname === '/api/events' && req.method === 'GET') {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive',
+    });
+    res.write(`data: ${JSON.stringify({ type: 'connected', total: scanAllTasks().length })}\n\n`);
+    sseClients.add(res);
+    req.on('close', () => sseClients.delete(res));
+    return;
+  }
+
   // ---------------- LIVE AUTO-SYNC API ----------------
   if (pathname === '/api/catalog' && req.method === 'GET') {
     const tasks = scanAllTasks();
-    return sendJson(res, 200, {
-      ok: true,
-      autoSync: true,
-      lastScan: lastScan.generatedAt,
-      total: tasks.length,
-      tasks,
-    });
+    return sendJson(res, 200, { ok: true, autoSync: true, lastScan: lastScan.generatedAt, total: tasks.length, tasks });
   }
 
   if (pathname === '/api/rescan' && req.method === 'POST') {
     const { tasks, meta } = writeTasksBundle();
     lastScan = meta;
+    broadcastSync({ type: 'sync', total: meta.total, lastScan: meta.generatedAt, tasks });
     return sendJson(res, 200, { ok: true, total: tasks.length, lastScan: meta.generatedAt, tasks });
   }
 
@@ -142,6 +161,7 @@ const server = http.createServer(async (req, res) => {
       if (result.ok) {
         const { tasks, meta } = writeTasksBundle();
         lastScan = meta;
+        broadcastSync({ type: 'sync', total: meta.total, lastScan: meta.generatedAt, tasks });
         return sendJson(res, 200, { ok: true, result, total: tasks.length, tasks });
       }
       return sendJson(res, 500, { ok: false, result });
@@ -161,14 +181,13 @@ const server = http.createServer(async (req, res) => {
       if (!title) return sendJson(res, 400, { ok: false, error: 'Project title is required' });
       const track = ['frontend', 'backend', 'projects'].includes(b.track) ? b.track : 'projects';
       const module = String(b.module || (track === 'backend' ? 'be-js' : (track === 'frontend' ? 'weekend' : 'projects')));
-      const mode = b.mode || 'html'; // 'html' | 'url' | 'note'
+      const mode = b.mode || 'html';
       const item = {
         id: `custom-${Date.now()}`,
-        track,
-        module,
+        track, module,
         day: String(b.day || 'My Project'),
         title,
-        desc: String(b.desc || 'Added directly from RS 200 Garage Manager.'),
+        desc: String(b.desc || 'Added directly from Senthil RS 200 Garage.'),
         badge: String(b.badge || 'Custom'),
         favicon: module,
         addedAt: Date.now(),
@@ -202,22 +221,16 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname.startsWith('/api/custom-projects/') && req.method === 'DELETE') {
     const id = pathname.slice('/api/custom-projects/'.length);
-    const list = readCustomList().filter((p) => p.id !== id);
-    writeCustomList(list);
+    writeCustomList(readCustomList().filter((p) => p.id !== id));
     return sendJson(res, 200, { ok: true, total: scanAllTasks().length });
   }
 
   // ---------------- STATIC FILE SERVING ----------------
-  let reqPath = pathname === '/' ? '/index.html' : pathname;
+  const reqPath = pathname === '/' ? '/index.html' : pathname;
   const safePath = path.normalize(path.join(ROOT, reqPath));
-  if (!safePath.startsWith(ROOT)) {
-    res.writeHead(403);
-    return res.end('Forbidden');
-  }
+  if (!safePath.startsWith(ROOT)) { res.writeHead(403); return res.end('Forbidden'); }
   let target = safePath;
-  if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
-    target = path.join(target, 'index.html');
-  }
+  if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
   if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end(`Not Found: ${reqPath}`);
@@ -232,7 +245,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`\n=========================================================`);
-  console.log(`  BLACK PULSAR RS 200 — LIVE AUTO-SYNC SERVER`);
+  console.log(`  SENTHIL • RS 200 SHOWROOM — REAL-TIME AUTO-SYNC SERVER`);
   console.log(`  URL: http://localhost:${PORT}/index.html`);
   console.log(`  Indexed Projects: ${lastScan.total}`);
   console.log(`=========================================================\n`);

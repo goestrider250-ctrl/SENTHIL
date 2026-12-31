@@ -59,6 +59,39 @@ function chooseFaviconFile(rel) {
   return 'react.svg';
 }
 
+const CONSOLE_BRIDGE_SCRIPT = `<script>
+(function(){
+  if (window.__RS200_BRIDGE__) return;
+  window.__RS200_BRIDGE__ = true;
+  function send(level, args){
+    try {
+      if (!parent || parent === window) return;
+      var safe = Array.prototype.slice.call(args).map(function(x){
+        if (x instanceof Error) return x.name + ': ' + x.message;
+        if (typeof x === 'object' && x !== null) {
+          try { return JSON.parse(JSON.stringify(x)); } catch(e){ return String(x); }
+        }
+        return x;
+      });
+      parent.postMessage({ type: 'RS200_REACT_LOG', href: location.href, level: level, args: safe }, '*');
+    } catch(e){}
+  }
+  ['log','info','warn','error'].forEach(function(m){
+    var orig = console[m];
+    console[m] = function(){
+      send(m, arguments);
+      if (orig) return orig.apply(console, arguments);
+    };
+  });
+  window.addEventListener('error', function(e){
+    send('error', [e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')]);
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    send('error', ['Unhandled Promise:', e.reason]);
+  });
+})();
+</script>`;
+
 function applyFaviconAndTitle(outDir, rel) {
   const favName = chooseFaviconFile(rel);
   const srcFav = path.join(FAVICONS_DIR, favName);
@@ -68,18 +101,24 @@ function applyFaviconAndTitle(outDir, rel) {
   const idx = path.join(outDir, 'index.html');
   if (!fs.existsSync(idx)) return;
   let html = fs.readFileSync(idx, 'utf8');
-  // Ensure favicon link points relative ./favicon.svg
+  // Wrap fragment index.html files (like Day3) so favicon & console bridge always mount cleanly
+  if (!/<head[^>]*>/i.test(html)) {
+    html = `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>${path.basename(rel)} • Senthil RS200</title>\n</head>\n<body>\n${html}\n</body>\n</html>`;
+  }
   if (/<link[^>]*rel=["']icon["'][^>]*>/i.test(html)) {
     html = html.replace(/<link[^>]*rel=["']icon["'][^>]*>/i, `<link rel="icon" type="image/svg+xml" href="./favicon.svg" />`);
   } else {
     html = html.replace(/<head[^>]*>/i, (m) => `${m}\n  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />`);
   }
-  // Improve generic titles
+  // Inject RS 200 live console telemetry bridge so React console.log / errors show in-page!
+  if (!html.includes('__RS200_BRIDGE__')) {
+    html = html.replace(/<head[^>]*>/i, (m) => `${m}\n${CONSOLE_BRIDGE_SCRIPT}`);
+  }
   const niceTitle = path.basename(rel).replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   html = html.replace(/<title>(.*?)<\/title>/i, (_, old) => {
     const clean = old.trim().toLowerCase();
     if (!clean || ['vite + react', 'my-app', 'frontend', 'usestate', 'run', 'array', 'object', 'create', 'new', 'time', 'timer'].includes(clean)) {
-      return `<title>${niceTitle} • RS200 Garage</title>`;
+      return `<title>${niceTitle} • Senthil RS200</title>`;
     }
     return `<title>${old}</title>`;
   });
@@ -112,8 +151,20 @@ export async function buildSingleReactApp(relOrDir) {
           const appCss = path.join(path.dirname(id), 'App.css');
           return { code: fs.existsSync(appCss) ? fs.readFileSync(appCss, 'utf8') : 'body{margin:0;}', map: null };
         }
+        // Deduplicate accidental double `import React` lines during build (e.g. Day-13/start)
+        if (/\.(jsx|tsx)$/.test(id)) {
+          const reactImports = code.match(/^import\s+React\b[^\n]*$/gm) || [];
+          if (reactImports.length > 1) {
+            code = code.replace(/^\s*import\s+React\s+from\s+['"]react['"];?\s*\r?\n/m, '');
+            return { code, map: null };
+          }
+        }
         if (/\.(jsx|tsx|js|ts)$/.test(id) && code.includes('BrowserRouter')) {
           return { code: code.replace(/\bBrowserRouter\b/g, 'HashRouter'), map: null };
+        }
+        // Rewrite root-relative public image paths (e.g. src="/logo.jpg") to relative "./logo.jpg"
+        if (/\.(jsx|tsx)$/.test(id) && /src=["']\/(?!\/)[^"']+\.(png|jpg|jpeg|webp|svg|gif)["']/i.test(code)) {
+          return { code: code.replace(/src=(["'])\/(?!\/)([^"']+\.(?:png|jpg|jpeg|webp|svg|gif))\1/gi, 'src=$1./$2$1'), map: null };
         }
         return null;
       },

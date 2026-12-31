@@ -368,20 +368,35 @@ export function scanAllTasks(root = ROOT) {
           favicon: 'html',
           addedAt: Math.round(stat.mtimeMs),
         });
-      } else if (ext === '.js' && /readline|process\.stdin/.test(readText(full)) && !lowerRel.includes('/assets/')) {
+      } else if (
+        ext === '.js' &&
+        !lowerRel.includes('/assets/') &&
+        !lowerRel.includes('/backend-node/') &&
+        !lowerRel.includes('/police360-new/backend/') &&
+        !/^(vite|eslint|postcss|tailwind)\.config\.js$/i.test(ent.name)
+      ) {
+        // Skip JS helper files that are already loaded by an HTML file in the same folder
+        const hasSiblingHtml = fs.readdirSync(dir).some((fn) => /\.html?$/i.test(fn) && readText(path.join(dir, fn)).includes(ent.name));
+        if (hasSiblingHtml) continue;
         seenRel.add(lowerRel);
         const code = readText(full);
+        const isNodeCli = /readline|process\.stdin/.test(code);
+        const isCommonJs = /\brequire\s*\(|\bmodule\.exports\b/.test(code);
         tasks.push({
-          id: `node-${slugifyRel(rel)}`,
+          id: `${isNodeCli ? 'node' : 'jsfile'}-${slugifyRel(rel)}`,
           track,
-          module,
+          module: module === 'projects' ? 'be-js' : module,
           day: deriveDayLabel(rel),
-          title: `${niceName(ent.name)} (Node CLI → Live)`,
-          desc: `Node.js script adapted into an interactive in-page runner (${rel}).`,
-          type: 'node-sim',
+          title: isNodeCli ? `${niceName(ent.name)} (Node CLI → Live)` : niceName(ent.name),
+          desc: isNodeCli
+            ? `Node.js script adapted into an interactive in-page runner (${rel}).`
+            : `Standalone JavaScript file — runs live with console output (${rel}).`,
+          type: isNodeCli ? 'node-sim' : (isCommonJs ? 'text' : 'js-sandbox'),
+          preferTab: 'console',
           relPath: rel,
+          inlineHtml: (isNodeCli || isCommonJs) ? undefined : `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;padding:18px;font-family:system-ui,sans-serif;background:#0e1015;color:#e5e7eb;}h3{margin:0 0 8px;color:#e0b36a;}p{color:#9ca3af;font-size:13px;}</style></head><body><h3>${ent.name}</h3><p>Executed live inside Senthil RS 200 Console Telemetry →</p><script>\n${code}\n</script></body></html>`,
           sources: [{ name: ent.name, lang: 'javascript', code }],
-          badge: 'Node Sim',
+          badge: isNodeCli ? 'Node Sim' : 'JS Script',
           favicon: 'javascript',
           addedAt: Math.round(stat.mtimeMs),
         });
